@@ -4347,6 +4347,25 @@
           },
           "benchmark_ticker": "^GSPC",
           "benchmark_value": 7406.41015625
+        },
+        {
+          "timestamp": "2026-12-04T10:25:59-05:00",
+          "portfolio_value": 864348.5295046777,
+          "pnl": -135651.47049532225,
+          "pnl_pct": -0.13565147049532222,
+          "cash": 135.25676908207242,
+          "unrealized_pnl": -1193.7922668457031,
+          "realized_pnl": -134313.44775747653,
+          "holdings": 5,
+          "prices": {
+            "REGN": 1014.5700073242188,
+            "BDX": 220.41000366210938,
+            "VLTO": 121.7300033569336,
+            "CAH": 270.3500061035156,
+            "ALLE": 194.0
+          },
+          "benchmark_ticker": "^GSPC",
+          "benchmark_value": 7309.8701171875
         }
       ],
       "last_prices": {
@@ -4365,12 +4384,12 @@
         "RVTY": 160.72999572753906,
         "EL": 104.74500274658203,
         "WST": 412.5199890136719,
-        "ALLE": 192.75,
+        "ALLE": 194.0,
         "LLY": 1420.1600341796875,
         "SWK": 108.52999877929688,
         "MTD": 1698.0025634765625,
         "BBY": 99.94999694824219,
-        "CAH": 268.0899963378906,
+        "CAH": 270.3500061035156,
         "GEHC": 82.37000274658203,
         "TSCO": 38.459999084472656,
         "STE": 259.30999755859375,
@@ -4379,9 +4398,9 @@
         "CDW": 169.75999450683594,
         "GILD": 175.80499267578125,
         "BIIB": 260.2349853515625,
-        "REGN": 1001.2899780273438,
-        "BDX": 215.1300048828125,
-        "VLTO": 119.73999786376953
+        "REGN": 1014.5700073242188,
+        "BDX": 220.41000366210938,
+        "VLTO": 121.7300033569336
       },
       "last_processed_rebalance_date": "2026-11-30",
       "started_at": "2026-10-19T14:13:08+00:00",
@@ -4397,7 +4416,7 @@
           "volume": 45141.0
         }
       ],
-      "next_rebalance_date": "2026-12-03",
+      "next_rebalance_date": "2026-12-08",
       "selected_tickers": [
         "REGN",
         "BDX",
@@ -4407,7 +4426,7 @@
       ],
       "selected_at": "2026-11-30",
       "realized_pnl_cumulative": -134313.44775747653,
-      "last_updated_at": "2026-12-04T01:52:35-05:00",
+      "last_updated_at": "2026-12-04T10:25:59-05:00",
       "regime_metrics": null
     },
     "14fc19b254e4": {
@@ -8231,6 +8250,27 @@
           },
           "benchmark_ticker": "^GSPC",
           "benchmark_value": 7406.41015625
+        },
+        {
+          "timestamp": "2026-12-04T10:25:59-05:00",
+          "portfolio_value": 415.44145802988055,
+          "pnl": -84.55854197011945,
+          "pnl_pct": -0.16911708394023894,
+          "cash": 4.651956558632264e-05,
+          "unrealized_pnl": -0.6022797261047365,
+          "realized_pnl": -73.08066666757645,
+          "holdings": 7,
+          "prices": {
+            "CRL": 358.6700134277344,
+            "SWK": 111.78500366210938,
+            "REGN": 1014.5700073242188,
+            "BDX": 220.41000366210938,
+            "VLTO": 121.7300033569336,
+            "CAH": 270.3500061035156,
+            "ALLE": 194.0
+          },
+          "benchmark_ticker": "^GSPC",
+          "benchmark_value": 7309.7099609375
         }
       ],
       "last_prices": {
@@ -8239,18 +8279,18 @@
         "ABBV": 286.92999267578125,
         "IT": 220.5749969482422,
         "CNC": 67.78500366210938,
-        "CRL": 359.75,
+        "CRL": 358.6700134277344,
         "ADP": 287.6000061035156,
         "PTC": 195.8699951171875,
         "RVTY": 161.05999755859375,
         "EL": 104.74500274658203,
         "WST": 412.5199890136719,
-        "ALLE": 192.75,
+        "ALLE": 194.0,
         "LLY": 1420.4949951171875,
-        "SWK": 109.37000274658203,
+        "SWK": 111.78500366210938,
         "MTD": 1697.5999755859375,
         "BBY": 99.88999938964844,
-        "CAH": 268.0899963378906,
+        "CAH": 270.3500061035156,
         "GEHC": 82.37000274658203,
         "TSCO": 38.470001220703125,
         "STE": 259.30999755859375,
@@ -8259,9 +8299,9 @@
         "CDW": 169.75999450683594,
         "GILD": 175.80499267578125,
         "BIIB": 260.2349853515625,
-        "REGN": 1001.2899780273438,
-        "BDX": 215.1300048828125,
-        "VLTO": 119.73999786376953
+        "REGN": 1014.5700073242188,
+        "BDX": 220.41000366210938,
+        "VLTO": 121.7300033569336
       },
       "last_processed_rebalance_date": "2026-11-30",
       "started_at": "2026-10-21T16:03:49+00:00",
@@ -8277,7 +8317,7 @@
           "volume": 22.063421
         }
       ],
-      "next_rebalance_date": "2026-12-03",
+      "next_rebalance_date": "2026-12-08",
       "selected_tickers": [
         "REGN",
         "BDX",
@@ -8287,7 +8327,7 @@
       ],
       "selected_at": "2026-11-30",
       "realized_pnl_cumulative": -73.08066666757645,
-      "last_updated_at": "2026-12-04T01:52:35-05:00",
+      "last_updated_at": "2026-12-04T10:25:59-05:00",
       "regime_metrics": null
     },
     "142cf22662ca": {
@@ -9790,6 +9830,25 @@
           },
           "benchmark_ticker": "^CRSLDX",
           "benchmark_value": 23999.5
+        },
+        {
+          "timestamp": "2026-12-04T20:55:59+05:30",
+          "portfolio_value": 99055.06627890695,
+          "pnl": -944.9337210930535,
+          "pnl_pct": -0.009449337210930553,
+          "cash": 8738.916254492877,
+          "unrealized_pnl": 1911.8986206054688,
+          "realized_pnl": -2488.9390276762606,
+          "holdings": 5,
+          "prices": {
+            "WELSPUNLIV.NS": 284.75,
+            "DIVISLAB.NS": 12841.0,
+            "CUPID.NS": 440.45001220703125,
+            "ABDL.NS": 876.0999755859375,
+            "KALYANKJIL.NS": 677.5
+          },
+          "benchmark_ticker": "^CRSLDX",
+          "benchmark_value": 24063.44921875
         }
       ],
       "last_prices": {
@@ -9802,15 +9861,15 @@
         "ATHERENERG.NS": 1916.0999755859375,
         "ACUTAAS.NS": 3977.300048828125,
         "COFORGE.NS": 2106.5,
-        "DIVISLAB.NS": 12761.0,
+        "DIVISLAB.NS": 12841.0,
         "SHYAMMETL.NS": 1312.300048828125,
-        "WELSPUNLIV.NS": 285.04998779296875,
-        "KALYANKJIL.NS": 671.4000244140625,
+        "WELSPUNLIV.NS": 284.75,
+        "KALYANKJIL.NS": 677.5,
         "SAILIFE.NS": 1773.0,
-        "CUPID.NS": 439.6499938964844,
+        "CUPID.NS": 440.45001220703125,
         "PNB.NS": 147.2899932861328,
         "GLAND.NS": 3337.10009765625,
-        "ABDL.NS": 867.8499755859375
+        "ABDL.NS": 876.0999755859375
       },
       "last_processed_rebalance_date": "2026-12-02",
       "started_at": "2026-10-26T04:06:59+00:00",
@@ -9836,7 +9895,7 @@
       ],
       "selected_at": "2026-12-02",
       "realized_pnl_cumulative": -2488.9390276762606,
-      "last_updated_at": "2026-12-04T12:22:35+05:30",
+      "last_updated_at": "2026-12-04T20:55:59+05:30",
       "regime_metrics": {
         "enabled": true,
         "current_regime": "Bull",
@@ -11495,6 +11554,25 @@
           },
           "benchmark_ticker": "^CRSLDX",
           "benchmark_value": 23999.5
+        },
+        {
+          "timestamp": "2026-12-04T20:55:59+05:30",
+          "portfolio_value": 98614.59512471367,
+          "pnl": -1385.404875286331,
+          "pnl_pct": -0.013854048752863335,
+          "cash": 16461.4451002996,
+          "unrealized_pnl": 2960.7492065429688,
+          "realized_pnl": -3930.3807585546697,
+          "holdings": 5,
+          "prices": {
+            "ABDL.NS": 876.0999755859375,
+            "WELSPUNLIV.NS": 284.75,
+            "CUPID.NS": 440.45001220703125,
+            "DIVISLAB.NS": 12841.0,
+            "NAVINFLUOR.NS": 10699.0
+          },
+          "benchmark_ticker": "^CRSLDX",
+          "benchmark_value": 24063.44921875
         }
       ],
       "last_prices": {
@@ -11507,17 +11585,17 @@
         "ATHERENERG.NS": 1953.4000244140625,
         "COFORGE.NS": 2058.800048828125,
         "ACUTAAS.NS": 3976.0,
-        "CUPID.NS": 439.6499938964844,
-        "WELSPUNLIV.NS": 285.04998779296875,
+        "CUPID.NS": 440.45001220703125,
+        "WELSPUNLIV.NS": 284.75,
         "SONACOMS.NS": 890.8499755859375,
         "SAILIFE.NS": 1773.4000244140625,
-        "DIVISLAB.NS": 12761.0,
+        "DIVISLAB.NS": 12841.0,
         "KALYANKJIL.NS": 618.2999877929688,
         "PNB.NS": 151.19000244140625,
         "GLAND.NS": 3328.0,
         "ASAHIINDIA.NS": 1189.5999755859375,
-        "ABDL.NS": 867.8499755859375,
-        "NAVINFLUOR.NS": 10764.0
+        "ABDL.NS": 876.0999755859375,
+        "NAVINFLUOR.NS": 10699.0
       },
       "last_processed_rebalance_date": "2026-12-04",
       "started_at": "2026-10-26T04:06:59+00:00",
@@ -11543,7 +11621,7 @@
       ],
       "selected_at": "2026-12-04",
       "realized_pnl_cumulative": -3930.3807585546697,
-      "last_updated_at": "2026-12-04T12:22:35+05:30",
+      "last_updated_at": "2026-12-04T20:55:59+05:30",
       "regime_metrics": {
         "enabled": true,
         "current_regime": "Bull",
@@ -11574,5 +11652,5 @@
       }
     }
   },
-  "last_updated_at": "2026-12-04T06:52:35+00:00"
+  "last_updated_at": "2026-12-04T15:25:59+00:00"
 }
