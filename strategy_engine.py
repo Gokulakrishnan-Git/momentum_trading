@@ -3864,6 +3864,11 @@ def run_strategy_backtest(
             index_prices=regime_index_prices
         )
 
+        # Backtest decisions at each session's open use the prior completed
+        # benchmark close. Compare against the same one-session lag that the
+        # Backtester adapter applies, rather than against the raw close-day
+        # detector output.
+        direct_regime = direct_regime.shift(1)
         backtest_regime = backtester.regime
 
         common_regime_dates = (
@@ -3953,7 +3958,7 @@ def run_strategy_backtest(
 
             raise ValueError(
                 f"{universe_name}: backtest regime does not "
-                "match the direct MarketRegime calculation."
+                "match the prior-session-shifted direct MarketRegime calculation."
             )
 
         print(
