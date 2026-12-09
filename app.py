@@ -476,7 +476,101 @@ def refresh_forward_regime_metrics(test: dict, test_state: dict, now: datetime) 
 
 
 st.set_page_config(page_title="Momentum strategy", page_icon="📈", layout="wide")
-st.markdown("<style>.block-container{max-width:1450px;padding-top:2rem}.hero{padding:1.5rem 1.8rem;border-radius:18px;background:linear-gradient(115deg,#10283f,#173f56);color:#f4f8fb;margin-bottom:1.2rem}.hero h1{margin:0 0 .35rem;font-size:2rem}.hero p{margin:0;color:#c6d9e4}[data-testid='stMetricValue'],[data-testid='stMetricValue'] div{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere;font-size:clamp(1.25rem,2.2vw,1.85rem)!important}</style>", unsafe_allow_html=True)
+st.markdown("""
+<style>
+:root {
+  --app-bg: #0b1220;
+  --surface: #111c2d;
+  --surface-raised: #172438;
+  --border: rgba(148, 163, 184, .16);
+  --muted: #91a2b8;
+  --text: #e8eef7;
+  --accent: #39c6a5;
+  --accent-strong: #1ca889;
+}
+.stApp {
+  background:
+    radial-gradient(ellipse at 12% -12%, rgba(38, 105, 122, .23), transparent 40%),
+    radial-gradient(ellipse at 92% 0%, rgba(52, 83, 148, .17), transparent 35%),
+    var(--app-bg);
+  color: var(--text);
+}
+.block-container { max-width: 1520px; padding: 1.5rem 2rem 3rem; }
+.hero {
+  position: relative; overflow: hidden; padding: 1.8rem 2rem;
+  border: 1px solid rgba(118, 213, 196, .22); border-radius: 20px;
+  background: linear-gradient(115deg, rgba(17, 43, 61, .97), rgba(19, 48, 63, .88) 58%, rgba(26, 57, 81, .92));
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .2); margin: .25rem 0 1.5rem;
+}
+.hero:after {
+  content: ""; position: absolute; width: 240px; height: 240px; right: -65px; top: -130px;
+  border: 1px solid rgba(91, 218, 185, .25); border-radius: 50%;
+  box-shadow: 0 0 0 28px rgba(91, 218, 185, .04), 0 0 0 58px rgba(91, 218, 185, .035);
+}
+.hero h1 { margin: 0 0 .35rem; color: #f4fbff; font-size: clamp(1.8rem, 3vw, 2.5rem); letter-spacing: -.035em; }
+.hero p { margin: 0; color: #b8cbd9; font-size: 1rem; }
+h2, h3 { letter-spacing: -.02em; }
+h2 { color: #edf5fb; }
+h3 { color: #dce9f3; }
+[data-testid="stTabs"] [data-baseweb="tab-list"] {
+  gap: .45rem; border-bottom: 1px solid var(--border); padding: 0 .15rem;
+}
+[data-testid="stTabs"] [data-baseweb="tab"] {
+  height: 3.15rem; padding: 0 1.2rem; border-radius: 11px 11px 0 0;
+  color: var(--muted); font-weight: 650; transition: color .16s ease, background .16s ease;
+}
+[data-testid="stTabs"] [data-baseweb="tab"]:hover { color: var(--text); background: rgba(148, 163, 184, .07); }
+[data-testid="stTabs"] [aria-selected="true"] { color: #73e0c3 !important; background: rgba(57, 198, 165, .09); }
+[data-testid="stTabs"] [data-baseweb="tab-highlight"] { background: var(--accent) !important; height: 3px; }
+[data-testid="stMetric"] {
+  background: linear-gradient(145deg, rgba(23, 36, 56, .94), rgba(17, 28, 45, .9));
+  border: 1px solid var(--border); border-radius: 15px; padding: 1rem 1.1rem;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .12); min-height: 108px;
+}
+[data-testid="stMetricLabel"] { color: #9eafc3; font-size: .83rem; font-weight: 600; }
+[data-testid="stMetricValue"], [data-testid="stMetricValue"] div {
+  color: #eff7fb; white-space: normal !important; overflow: visible !important;
+  text-overflow: clip !important; overflow-wrap: anywhere;
+  font-size: clamp(1.25rem, 2.2vw, 1.85rem) !important; font-weight: 700;
+}
+[data-testid="stVerticalBlockBorderWrapper"] {
+  border-color: var(--border) !important; border-radius: 16px !important;
+  background: rgba(17, 28, 45, .58);
+}
+[data-testid="stTextInput"] input, [data-testid="stNumberInput"] input,
+[data-testid="stDateInput"] input, [data-baseweb="select"] > div {
+  border-radius: 10px !important; border-color: rgba(148, 163, 184, .22) !important;
+  background: rgba(11, 18, 32, .62) !important;
+}
+[data-testid="stTextInput"] input:focus, [data-testid="stNumberInput"] input:focus,
+[data-testid="stDateInput"] input:focus {
+  border-color: rgba(57, 198, 165, .8) !important;
+  box-shadow: 0 0 0 2px rgba(57, 198, 165, .14) !important;
+}
+[data-testid="stButton"] button, [data-testid="stDownloadButton"] button {
+  border-radius: 10px; font-weight: 650; transition: transform .15s ease, filter .15s ease;
+}
+[data-testid="stButton"] button:hover, [data-testid="stDownloadButton"] button:hover {
+  transform: translateY(-1px); filter: brightness(1.08);
+}
+[data-testid="stButton"] button[kind="primary"] {
+  border: 1px solid rgba(95, 224, 193, .35);
+  background: linear-gradient(110deg, #159b82, #22b99a);
+  color: #f4fffc; box-shadow: 0 7px 18px rgba(21, 155, 130, .18);
+}
+[data-testid="stAlert"] { border-radius: 12px; }
+[data-testid="stDataFrame"], [data-testid="stTable"] { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+[data-testid="stExpander"] {
+  border: 1px solid var(--border); border-radius: 12px; background: rgba(17, 28, 45, .45);
+}
+hr { border-color: var(--border); }
+@media (max-width: 700px) {
+  .block-container { padding: 1rem 1rem 2rem; }
+  .hero { padding: 1.35rem 1.25rem; border-radius: 16px; }
+  [data-testid="stTabs"] [data-baseweb="tab"] { padding: 0 .8rem; }
+}
+</style>
+""", unsafe_allow_html=True)
 st.markdown('<section class="hero"><h1>Momentum strategy</h1><p>Backtest and monitor frozen forward paper tests.</p></section>', unsafe_allow_html=True)
 
 today = datetime.now(ZoneInfo("Asia/Kolkata")).date()
