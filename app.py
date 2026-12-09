@@ -32,9 +32,9 @@ GITHUB_BRANCH = "main"
 GITHUB_WORKFLOW = "us-forward-test.yml"
 WARMUP_DAYS = 400
 UNIVERSES = {
-    "NIFTY500": {"label": "NIFTY 500", "market": "INDIA", "currency": "INR", "ticker": "^CRSLDX", "benchmark": "Nifty 500"},
-    "SP500": {"label": "S&P 500", "market": "US", "currency": "USD", "ticker": "^GSPC", "benchmark": "S&P 500"},
-    "TOPIX500": {"label": "TOPIX 500", "market": "JAPAN", "currency": "JPY", "ticker": "1306.T", "benchmark": "TOPIX"},
+    "NIFTY500": {"label": "NIFTY 500", "market": "INDIA", "currency": "INR", "ticker": "^CRSLDX", "benchmark": "Nifty 500", "calendar": "NSE"},
+    "SP500": {"label": "S&P 500", "market": "US", "currency": "USD", "ticker": "^GSPC", "benchmark": "S&P 500", "calendar": "NYSE"},
+    "TOPIX500": {"label": "TOPIX 500", "market": "JAPAN", "currency": "JPY", "ticker": "1306.T", "benchmark": "TOPIX", "calendar": "JPX"},
 }
 
 
@@ -97,6 +97,21 @@ def _finish_market_data_check(today: date) -> None:
     lock_path.unlink(missing_ok=True)
 
 
+def _last_market_session(universe: str, through: date) -> pd.Timestamp:
+    """Return the last exchange session on or before a requested calendar date."""
+    end = pd.Timestamp(through).normalize()
+    schedule = mcal.get_calendar(UNIVERSES[universe]["calendar"]).schedule(
+        start_date=(end - pd.Timedelta(days=45)).date(),
+        end_date=end.date(),
+    )
+    if schedule.empty:
+        return end
+    session = pd.Timestamp(schedule.index[-1])
+    if session.tz is not None:
+        session = session.tz_localize(None)
+    return session.normalize()
+
+
 def update_universe(universe: str, through: date) -> tuple[str, bool]:
     """Incrementally extend saved adjusted OHLC and benchmark CSVs."""
     DATA_DIR.mkdir(exist_ok=True)
@@ -106,37 +121,53 @@ def update_universe(universe: str, through: date) -> tuple[str, bool]:
     old_latest = _latest_saved(universe)
     if old_latest is None:
         return ("Required OHLC or benchmark CSV is missing; restore the notebook's initial download first.", False)
-    through_ts = pd.Timestamp(through)
-    if old_latest.normalize() >= through_ts:
-        return (f"Already current through {old_latest.date()}.", True)
+
+    expected_session = _last_market_session(universe, through)
+    if old_latest.normalize() >= expected_session:
+        return (f"Already current through {old_latest.date()} (latest required session: {expected_session.date()}).", True)
 
     tickers = _read_csv(paths["close"]).columns.astype(str).tolist()
     start = (old_latest + pd.Timedelta(days=1)).date().isoformat()
-    end = (through_ts + pd.Timedelta(days=1)).date().isoformat()  # yfinance end is exclusive
+    end = (pd.Timestamp(through).normalize() + pd.Timedelta(days=1)).date().isoformat()  # yfinance end is exclusive
     try:
-        bars = yf.download(tickers, start=start, end=end, auto_adjust=True, progress=False, group_by="column", threads=True)
-        if bars is None or bars.empty:
-            return (f"No new stock bars returned ({start} to {through}). Data may already be current for this market calendar.", True)
-        for kind in ("Open", "High", "Low", "Close"):
-            fresh = bars[kind]
-            if isinstance(fresh, pd.Series):
-                fresh = fresh.to_frame(name=tickers[0])
-            fresh.index = pd.to_datetime(fresh.index).tz_localize(None)
-            _write_merged(paths[kind.lower()], fresh)
+        bars = yf.download(
+            tickers, start=start, end=end, auto_adjust=True,
+            progress=False, group_by="column", threads=True,
+        )
+        if bars is not None and not bars.empty:
+            for kind in ("Open", "High", "Low", "Close"):
+                fresh = bars[kind]
+                if isinstance(fresh, pd.Series):
+                    fresh = fresh.to_frame(name=tickers[0])
+                fresh.index = pd.to_datetime(fresh.index)
+                if fresh.index.tz is not None:
+                    fresh.index = fresh.index.tz_localize(None)
+                fresh.index = fresh.index.normalize()
+                _write_merged(paths[kind.lower()], fresh)
 
         index = yf.download(cfg["ticker"], start=start, end=end, auto_adjust=True, progress=False)
         if index is not None and not index.empty:
             close = index["Close"]
             if isinstance(close, pd.DataFrame):
                 close = close.iloc[:, 0]
-            close.index = pd.to_datetime(close.index).tz_localize(None)
+            close = close.dropna().astype(float)
+            close.index = pd.to_datetime(close.index)
+            if close.index.tz is not None:
+                close.index = close.index.tz_localize(None)
+            close.index = close.index.normalize()
             _write_merged(paths["index_close"], close.to_frame(name="Close"))
+
         latest = _latest_saved(universe)
         if latest is None:
             return ("Downloaded bars, but could not verify the saved files.", False)
-        if latest.normalize() < through_ts:
-            return (f"Updated through {latest.date()}; the data source has no later session through {through}.", True)
-        return (f"Updated through {latest.date()}.", True)
+        if latest.normalize() < expected_session:
+            return (
+                f"Yahoo Finance data is only saved through {latest.date()}, but the latest "
+                f"required {cfg['label']} session is {expected_session.date()}. "
+                "The update did not complete; check data-source availability and try again.",
+                False,
+            )
+        return (f"Updated and verified through {latest.date()}.", True)
     except Exception as exc:
         return (f"Market data update failed: {exc}", False)
 
@@ -160,6 +191,18 @@ def load_universe(universe: str, start_date: date, end_date: date):
     benchmark_frame = _read_csv(DATA_DIR / f"{universe}_index_close.csv")
     benchmark_frame = benchmark_frame.loc[(benchmark_frame.index >= warmup_start) & (benchmark_frame.index <= requested_end)]
     benchmark = benchmark_frame.iloc[:, 0].dropna()
+    if benchmark.empty:
+        raise ValueError(f"No benchmark data is available for {UNIVERSES[universe]['label']} in the selected date range.")
+
+    latest_available = min(pd.Timestamp(dates.max()).normalize(), pd.Timestamp(benchmark.index.max()).normalize())
+    expected_session = _last_market_session(universe, end_date)
+    if latest_available < expected_session:
+        raise ValueError(
+            f"{UNIVERSES[universe]['label']} saved OHLC/benchmark data only reaches "
+            f"{latest_available.date()}, but the selected end date {requested_end.date()} "
+            f"includes the market session {expected_session.date()}. The backtest stopped "
+            "before the requested end date because those bars are missing. Refresh market data and run again."
+        )
     return frames["open"], frames["open"], frames["high"], frames["low"], frames["close"], benchmark
 
 
@@ -587,12 +630,17 @@ if st.session_state.get("startup_update_date") != today:
                     msg, okay = update_universe(name, yesterday)
                     messages.append((name, msg, okay))
         finally:
-            _finish_market_data_check(today)
+            if messages and all(okay for _, _, okay in messages):
+                _finish_market_data_check(today)
+            else:
+                (ROOT / f".market_data_check_{today.isoformat()}.lock").unlink(missing_ok=True)
     else:
         messages = [(name, "Today's market data check is already running in another session.", True)
                     for name in UNIVERSES]
     st.session_state.startup_update = messages
-    st.session_state.startup_update_date = today
+    st.session_state.startup_update_date = (
+        today if messages and all(okay for _, _, okay in messages) else None
+    )
 for name, msg, okay in st.session_state.startup_update:
     (st.success if okay else st.warning)(f"{UNIVERSES[name]['label']}: {msg}")
 
