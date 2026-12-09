@@ -1,0 +1,48 @@
+name: Refresh market OHLC data
+
+on:
+  # Runs after the US close and after the India/Japan sessions have ended.
+  # 23:15 UTC is 04:45 IST on the following calendar day.
+  schedule:
+    - cron: "15 23 * * 1-5"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "market_data_refresh.py"
+      - ".github/workflows/market-data-refresh.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: market-data-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: Install refresh dependencies
+        run: python -m pip install pandas yfinance pandas_market_calendars
+      - name: Download and verify daily OHLC
+        run: python market_data_refresh.py
+      - name: Commit refreshed market data
+        run: |
+          if [[ -n "$(git status --porcelain -- market_data)" ]]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add market_data/
+            git commit -m "Refresh saved market OHLC data"
+            git push
+          else
+            echo "Saved OHLC files are already current."
+          fi
