@@ -5173,6 +5173,25 @@
           },
           "benchmark_ticker": "^GSPC",
           "benchmark_value": 6969.89990234375
+        },
+        {
+          "timestamp": "2026-12-17T06:30:14-05:00",
+          "portfolio_value": 805508.3825555786,
+          "pnl": -194491.6174444214,
+          "pnl_pct": -0.19449161744442145,
+          "cash": 37.04863223875873,
+          "unrealized_pnl": 12600.998306274414,
+          "realized_pnl": -206912.16253369575,
+          "holdings": 5,
+          "prices": {
+            "ANET": 204.06500244140625,
+            "TKO": 221.27499389648438,
+            "META": 678.2999877929688,
+            "FFIV": 436.9700012207031,
+            "NDSN": 325.43499755859375
+          },
+          "benchmark_ticker": "^GSPC",
+          "benchmark_value": 6969.89990234375
         }
       ],
       "last_prices": {
@@ -5213,7 +5232,7 @@
         "CHTR": 171.27000427246094,
         "ANET": 204.06500244140625,
         "TKO": 221.27499389648438,
-        "META": 677.9099731445312,
+        "META": 678.2999877929688,
         "FFIV": 436.9700012207031,
         "NDSN": 325.43499755859375
       },
@@ -5246,7 +5265,7 @@
       ],
       "selected_at": "2026-12-16",
       "realized_pnl_cumulative": -206912.16253369575,
-      "last_updated_at": "2026-12-16T23:59:10-05:00",
+      "last_updated_at": "2026-12-17T06:30:14-05:00",
       "regime_metrics": null
     },
     "14fc19b254e4": {
@@ -9936,6 +9955,27 @@
           },
           "benchmark_ticker": "^GSPC",
           "benchmark_value": 6969.89990234375
+        },
+        {
+          "timestamp": "2026-12-17T06:30:14-05:00",
+          "portfolio_value": 381.0561973775911,
+          "pnl": -118.9438026224089,
+          "pnl_pct": -0.23788760524481778,
+          "cash": 6.541701979756454e-05,
+          "unrealized_pnl": 6.101714145370483,
+          "realized_pnl": -111.01897375522212,
+          "holdings": 7,
+          "prices": {
+            "CRL": 338.5299987792969,
+            "SWK": 96.61000061035156,
+            "ANET": 204.06500244140625,
+            "TKO": 221.27499389648438,
+            "META": 678.2999877929688,
+            "FFIV": 436.9700012207031,
+            "NDSN": 325.43499755859375
+          },
+          "benchmark_ticker": "^GSPC",
+          "benchmark_value": 6969.89990234375
         }
       ],
       "last_prices": {
@@ -10005,7 +10045,7 @@
       ],
       "selected_at": "2026-12-16",
       "realized_pnl_cumulative": -111.01897375522212,
-      "last_updated_at": "2026-12-16T23:59:10-05:00",
+      "last_updated_at": "2026-12-17T06:30:14-05:00",
       "regime_metrics": null
     },
     "142cf22662ca": {
@@ -12146,6 +12186,25 @@
           },
           "benchmark_ticker": "^CRSLDX",
           "benchmark_value": 23915.94921875
+        },
+        {
+          "timestamp": "2026-12-17T17:00:14+05:30",
+          "portfolio_value": 100459.02188625303,
+          "pnl": 459.02188625303097,
+          "pnl_pct": 0.004590218862530415,
+          "cash": 21465.22159328428,
+          "unrealized_pnl": 2139.5,
+          "realized_pnl": -1177.4484092910493,
+          "holdings": 5,
+          "prices": {
+            "DIVISLAB.NS": 12742.0,
+            "LAURUSLABS.NS": 2739.0,
+            "NAVINFLUOR.NS": 11941.0,
+            "SANSERA.NS": 5241.2998046875,
+            "SAILIFE.NS": 2157.10009765625
+          },
+          "benchmark_ticker": "^CRSLDX",
+          "benchmark_value": 24033.900390625
         }
       ],
       "last_prices": {
@@ -12154,21 +12213,21 @@
         "HEXT.NS": 578.4500122070312,
         "CHENNPETRO.NS": 1504.5,
         "FSL.NS": 292.54998779296875,
-        "LAURUSLABS.NS": 2729.5,
+        "LAURUSLABS.NS": 2739.0,
         "ATHERENERG.NS": 1916.0999755859375,
         "ACUTAAS.NS": 3977.300048828125,
         "COFORGE.NS": 2106.5,
-        "DIVISLAB.NS": 12614.0,
+        "DIVISLAB.NS": 12742.0,
         "SHYAMMETL.NS": 1312.300048828125,
         "WELSPUNLIV.NS": 288.1499938964844,
         "KALYANKJIL.NS": 711.7000122070312,
-        "SAILIFE.NS": 2063.60009765625,
+        "SAILIFE.NS": 2157.10009765625,
         "CUPID.NS": 449.75,
         "PNB.NS": 147.2899932861328,
         "GLAND.NS": 3337.10009765625,
         "ABDL.NS": 869.4500122070312,
-        "NAVINFLUOR.NS": 11708.0,
-        "SANSERA.NS": 5283.89990234375
+        "NAVINFLUOR.NS": 11941.0,
+        "SANSERA.NS": 5241.2998046875
       },
       "last_processed_rebalance_date": "2026-12-16",
       "started_at": "2026-10-26T04:06:59+00:00",
@@ -12194,7 +12253,7 @@
       ],
       "selected_at": "2026-12-16",
       "realized_pnl_cumulative": -1177.4484092910493,
-      "last_updated_at": "2026-12-17T10:29:10+05:30",
+      "last_updated_at": "2026-12-17T17:00:14+05:30",
       "regime_metrics": {
         "enabled": true,
         "current_regime": "Bull",
@@ -14538,6 +14597,25 @@
           },
           "benchmark_ticker": "^CRSLDX",
           "benchmark_value": 23916.25
+        },
+        {
+          "timestamp": "2026-12-17T17:00:14+05:30",
+          "portfolio_value": 101804.41994921432,
+          "pnl": 1804.4199492143234,
+          "pnl_pct": 0.018044199492143198,
+          "cash": 12175.118191401816,
+          "unrealized_pnl": 3498.603515625,
+          "realized_pnl": -1101.7645484242807,
+          "holdings": 5,
+          "prices": {
+            "NAVINFLUOR.NS": 11941.0,
+            "SAILIFE.NS": 2157.10009765625,
+            "ATHERENERG.NS": 2155.10009765625,
+            "RUBICON.NS": 2158.0,
+            "RKFORGE.NS": 926.5
+          },
+          "benchmark_ticker": "^CRSLDX",
+          "benchmark_value": 24033.900390625
         }
       ],
       "last_prices": {
@@ -14547,22 +14625,22 @@
         "CHENNPETRO.NS": 1504.699951171875,
         "FSL.NS": 292.54998779296875,
         "LAURUSLABS.NS": 2729.5,
-        "ATHERENERG.NS": 2090.0,
+        "ATHERENERG.NS": 2155.10009765625,
         "COFORGE.NS": 2058.800048828125,
         "ACUTAAS.NS": 3976.0,
         "CUPID.NS": 435.3999938964844,
         "WELSPUNLIV.NS": 288.29998779296875,
         "SONACOMS.NS": 890.8499755859375,
-        "SAILIFE.NS": 2063.60009765625,
+        "SAILIFE.NS": 2157.10009765625,
         "DIVISLAB.NS": 12614.0,
         "KALYANKJIL.NS": 618.2999877929688,
         "PNB.NS": 151.19000244140625,
         "GLAND.NS": 3328.0,
         "ASAHIINDIA.NS": 1189.5999755859375,
         "ABDL.NS": 869.9000244140625,
-        "NAVINFLUOR.NS": 11708.0,
-        "RUBICON.NS": 2139.0,
-        "RKFORGE.NS": 929.0
+        "NAVINFLUOR.NS": 11941.0,
+        "RUBICON.NS": 2158.0,
+        "RKFORGE.NS": 926.5
       },
       "last_processed_rebalance_date": "2026-12-17",
       "started_at": "2026-10-26T04:06:59+00:00",
@@ -14588,7 +14666,7 @@
       ],
       "selected_at": "2026-12-17",
       "realized_pnl_cumulative": -1101.7645484242807,
-      "last_updated_at": "2026-12-17T10:29:10+05:30",
+      "last_updated_at": "2026-12-17T17:00:14+05:30",
       "regime_metrics": {
         "enabled": true,
         "current_regime": "Bull",
@@ -14619,5 +14697,5 @@
       }
     }
   },
-  "last_updated_at": "2026-12-17T04:59:10+00:00"
+  "last_updated_at": "2026-12-17T11:30:14+00:00"
 }
