@@ -5859,6 +5859,25 @@
           },
           "benchmark_ticker": "^GSPC",
           "benchmark_value": 7432.89990234375
+        },
+        {
+          "timestamp": "2026-12-25T09:28:04-05:00",
+          "portfolio_value": 856091.5772506328,
+          "pnl": -143908.4227493672,
+          "pnl_pct": -0.14390842274936722,
+          "cash": 21.749766501918202,
+          "unrealized_pnl": 32871.5403137207,
+          "realized_pnl": -176588.56377808788,
+          "holdings": 5,
+          "prices": {
+            "ANET": 234.3800048828125,
+            "PANW": 500.94000244140625,
+            "PLTR": 208.13999938964844,
+            "P": 141.5399932861328,
+            "BIIB": 304.3599853515625
+          },
+          "benchmark_ticker": "^GSPC",
+          "benchmark_value": 7432.89990234375
         }
       ],
       "last_prices": {
@@ -5935,7 +5954,7 @@
       ],
       "selected_at": "2026-12-24",
       "realized_pnl_cumulative": -176588.56377808788,
-      "last_updated_at": "2026-12-25T01:55:19-05:00",
+      "last_updated_at": "2026-12-25T09:28:04-05:00",
       "regime_metrics": null
     },
     "14fc19b254e4": {
@@ -11361,6 +11380,27 @@
           },
           "benchmark_ticker": "^GSPC",
           "benchmark_value": 7432.89990234375
+        },
+        {
+          "timestamp": "2026-12-25T09:28:04-05:00",
+          "portfolio_value": 402.24519438248893,
+          "pnl": -97.75480561751107,
+          "pnl_pct": -0.19550961123502208,
+          "cash": 0.00016737142630063317,
+          "unrealized_pnl": 15.535816467819213,
+          "realized_pnl": -97.86379700467894,
+          "holdings": 7,
+          "prices": {
+            "CRL": 359.625,
+            "SWK": 102.12000274658203,
+            "ANET": 234.3800048828125,
+            "PANW": 500.94000244140625,
+            "PLTR": 208.13999938964844,
+            "P": 141.5399932861328,
+            "BIIB": 304.3599853515625
+          },
+          "benchmark_ticker": "^GSPC",
+          "benchmark_value": 7432.89990234375
         }
       ],
       "last_prices": {
@@ -11433,7 +11473,7 @@
       ],
       "selected_at": "2026-12-24",
       "realized_pnl_cumulative": -97.86379700467894,
-      "last_updated_at": "2026-12-25T01:55:19-05:00",
+      "last_updated_at": "2026-12-25T09:28:04-05:00",
       "regime_metrics": null
     },
     "142cf22662ca": {
@@ -14190,6 +14230,25 @@
           },
           "benchmark_ticker": "^CRSLDX",
           "benchmark_value": 23659.69921875
+        },
+        {
+          "timestamp": "2026-12-25T19:58:04+05:30",
+          "portfolio_value": 100771.285868017,
+          "pnl": 771.2858680170029,
+          "pnl_pct": 0.0077128586801700205,
+          "cash": 9305.285868017,
+          "unrealized_pnl": 2407.299560546875,
+          "realized_pnl": -1042.1991723023164,
+          "holdings": 5,
+          "prices": {
+            "DIVISLAB.NS": 12943.0,
+            "LAURUSLABS.NS": 2923.0,
+            "ATHERENERG.NS": 2160.0,
+            "CYIENT.NS": 1470.0,
+            "PPLPHARMA.NS": 271.0
+          },
+          "benchmark_ticker": "^CRSLDX",
+          "benchmark_value": 23659.69921875
         }
       ],
       "last_prices": {
@@ -14239,7 +14298,7 @@
       ],
       "selected_at": "2026-12-23",
       "realized_pnl_cumulative": -1042.1991723023164,
-      "last_updated_at": "2026-12-25T12:25:19+05:30",
+      "last_updated_at": "2026-12-25T19:58:04+05:30",
       "regime_metrics": {
         "enabled": true,
         "current_regime": "Bull",
@@ -17199,6 +17258,25 @@
           },
           "benchmark_ticker": "^CRSLDX",
           "benchmark_value": 23659.69921875
+        },
+        {
+          "timestamp": "2026-12-25T19:58:04+05:30",
+          "portfolio_value": 101991.51411841495,
+          "pnl": 1991.5141184149543,
+          "pnl_pct": 0.01991514118414961,
+          "cash": 4901.212848883697,
+          "unrealized_pnl": 3164.1019287109375,
+          "realized_pnl": -491.57248446569065,
+          "holdings": 5,
+          "prices": {
+            "SAILIFE.NS": 2249.0,
+            "ATHERENERG.NS": 2160.0,
+            "AETHER.NS": 2090.0,
+            "INOXINDIA.NS": 2694.10009765625,
+            "GLENMARK.NS": 3290.10009765625
+          },
+          "benchmark_ticker": "^CRSLDX",
+          "benchmark_value": 23659.69921875
         }
       ],
       "last_prices": {
@@ -17252,7 +17330,7 @@
       ],
       "selected_at": "2026-12-22",
       "realized_pnl_cumulative": -491.57248446569065,
-      "last_updated_at": "2026-12-25T12:25:19+05:30",
+      "last_updated_at": "2026-12-25T19:58:04+05:30",
       "regime_metrics": {
         "enabled": true,
         "current_regime": "Bull",
@@ -17283,5 +17361,5 @@
       }
     }
   },
-  "last_updated_at": "2026-12-25T06:55:19+00:00"
+  "last_updated_at": "2026-12-25T14:28:04+00:00"
 }
