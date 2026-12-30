@@ -237,6 +237,63 @@ def output_frames(result: dict, cfg: dict) -> dict[str, pd.DataFrame]:
     }
 
 
+def bull_regime_criteria_frame(regime: pd.DataFrame | None, start_date: date, end_date: date) -> pd.DataFrame:
+    """Build per-session bull activation and deactivation diagnostics."""
+    if regime is None or regime.empty:
+        return pd.DataFrame()
+    required = {"Smoothed_MACD", "Smoothed_RSI", "Raw_Bull", "Raw_Bear", "Regime"}
+    if not required.issubset(regime.columns):
+        return pd.DataFrame()
+
+    data = regime.copy().sort_index()
+    bull_signal = data["Raw_Bull"].fillna(False).astype(bool)
+    bear_signal = data["Raw_Bear"].fillna(False).astype(bool)
+    bull_streak = bull_signal.astype(int).groupby((~bull_signal).cumsum()).cumsum()
+    bear_streak = bear_signal.astype(int).groupby((~bear_signal).cumsum()).cumsum()
+
+    previous_regime = data["Regime"].shift(1)
+    current_regime = data["Regime"]
+    activated = current_regime.eq("Bull") & ~previous_regime.eq("Bull")
+    deactivated = previous_regime.eq("Bull") & current_regime.notna() & current_regime.ne("Bull")
+
+    event = pd.Series("Waiting for bull confirmation", index=data.index, dtype="object")
+    event.loc[current_regime.eq("Bull")] = "Bull remains active"
+    event.loc[activated] = "Bull activated"
+    event.loc[deactivated] = "Bull deactivated"
+
+    source_dates = pd.Series(data.index, index=data.index).shift(1)
+    frame = pd.DataFrame({
+        "Backtest session": data.index,
+        "Benchmark data date": source_dates,
+        "Smoothed normalized MACD": data["Smoothed_MACD"],
+        "Bull MACD threshold": REGIME_CONFIG["bull_macd_threshold"],
+        "Bull MACD criterion met": data["Smoothed_MACD"].ge(REGIME_CONFIG["bull_macd_threshold"]),
+        "Smoothed RSI": data["Smoothed_RSI"],
+        "Bull RSI threshold": REGIME_CONFIG["bull_rsi_threshold"],
+        "Bull RSI criterion met": data["Smoothed_RSI"].ge(REGIME_CONFIG["bull_rsi_threshold"]),
+        "Bull criteria met": bull_signal,
+        "Consecutive bull-signal sessions": bull_streak,
+        "Bull confirmation sessions required": REGIME_CONFIG["bull_confirmation_days"],
+        "Bear MACD threshold": REGIME_CONFIG["bear_macd_threshold"],
+        "Bear MACD criterion met": data["Smoothed_MACD"].le(REGIME_CONFIG["bear_macd_threshold"]),
+        "Bear RSI threshold": REGIME_CONFIG["bear_rsi_threshold"],
+        "Bear RSI criterion met": data["Smoothed_RSI"].le(REGIME_CONFIG["bear_rsi_threshold"]),
+        "Bear criteria met": bear_signal,
+        "Consecutive bear-signal sessions": bear_streak,
+        "Bear confirmation sessions required": REGIME_CONFIG["bear_confirmation_days"],
+        "Backtest regime": current_regime,
+        "Bull regime event": event,
+    }, index=data.index)
+
+    start = pd.Timestamp(start_date).normalize()
+    end = pd.Timestamp(end_date).normalize()
+    frame = frame.loc[(frame.index.normalize() >= start) & (frame.index.normalize() <= end)].copy()
+    frame.index.name = "Decision date"
+    frame["Backtest session"] = pd.to_datetime(frame["Backtest session"]).dt.strftime("%Y-%m-%d")
+    frame["Benchmark data date"] = pd.to_datetime(frame["Benchmark data date"]).dt.strftime("%Y-%m-%d")
+    return frame.reset_index()
+
+
 def fixed_chart(frame: pd.DataFrame, *, kind: str = "line", height: int = 300) -> None:
     """Render a static Vega-Lite chart without pan or zoom interactions."""
     chart_data = frame.copy()
@@ -770,6 +827,20 @@ with backtest_tab:
         st.subheader(f"{cfg['label']} report · {report_start:%d %b %Y} – {report_end:%d %b %Y}")
         report_share_mode = "fractional shares" if report_fractional_shares else "whole shares"
         st.caption(f"Portfolio allocation: {report_allocation} · {report_share_mode}")
+        bull_criteria = bull_regime_criteria_frame(
+            result.get("regime"), report_start, report_end
+        )
+        if bull_criteria.empty:
+            st.info("Run the backtest with the regime filter enabled to export per-date bull activation and deactivation criteria.")
+        else:
+            st.download_button(
+                "Download bull regime criteria CSV",
+                csv_bytes(bull_criteria),
+                file_name=f"{report_universe}_bull_regime_criteria.csv",
+                mime="text/csv",
+                key="download_bull_regime_criteria",
+                help="Includes prior-session smoothed indicators, bull and bear thresholds, consecutive signal counts, and regime transitions.",
+            )
         if report_universe == "SP500":
             historical_report = st.session_state.get("historical_sp500_report")
             if historical_report:
