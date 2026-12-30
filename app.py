@@ -539,6 +539,22 @@ def refresh_forward_regime_metrics(test: dict, test_state: dict, now: datetime) 
         row = regime_history.iloc[-1]
         macd_threshold = float(REGIME_CONFIG["bull_macd_threshold"])
         rsi_threshold = float(REGIME_CONFIG["bull_rsi_threshold"])
+        criteria_history = []
+        for session_date, session in regime_history.iterrows():
+            session_macd = session.get("Smoothed_MACD")
+            session_rsi = session.get("Smoothed_RSI")
+            raw_bull = session.get("Raw_Bull")
+            raw_bear = session.get("Raw_Bear")
+            confirmed = session.get("Regime")
+            criteria_history.append({
+                "date": pd.Timestamp(session_date).date().isoformat(),
+                "smoothed_normalized_macd": float(session_macd) if pd.notna(session_macd) else None,
+                "smoothed_rsi": float(session_rsi) if pd.notna(session_rsi) else None,
+                "bull_criteria_met": bool(raw_bull) if pd.notna(raw_bull) else False,
+                "bear_criteria_met": bool(raw_bear) if pd.notna(raw_bear) else False,
+                "confirmed_regime": str(confirmed) if pd.notna(confirmed) else None,
+            })
+
         recent_sessions = []
         for session_date, session in regime_history.tail(int(REGIME_CONFIG["bull_confirmation_days"])).iterrows():
             macd = session.get("Smoothed_MACD")
@@ -569,10 +585,87 @@ def refresh_forward_regime_metrics(test: dict, test_state: dict, now: datetime) 
             "smoothed_rsi": float(rsi) if pd.notna(rsi) else None,
             "data_date": pd.Timestamp(regime_history.index[-1]).date().isoformat(),
             "recent_sessions": recent_sessions,
+            "criteria_history": criteria_history,
             "updated_at": now.astimezone(ZoneInfo(cfg["timezone"])).isoformat(timespec="seconds"),
         }, ""
     except Exception as error:
         return existing, f"Regime display refresh failed; showing the last saved diagnostics ({error})."
+
+
+def forward_regime_criteria_frame(regime_metrics: dict, test: dict, test_state: dict) -> pd.DataFrame:
+    """Build the dated bull activation and bear deactivation criteria for one forward test."""
+    records = regime_metrics.get("criteria_history") or []
+    if not records:
+        return pd.DataFrame()
+
+    frame = pd.DataFrame(records).sort_values("date").reset_index(drop=True)
+    frame["date"] = pd.to_datetime(frame["date"])
+    bull_signal = frame["bull_criteria_met"].fillna(False).astype(bool)
+    bear_signal = frame["bear_criteria_met"].fillna(False).astype(bool)
+    frame["Consecutive bull-signal sessions"] = bull_signal.astype(int).groupby((~bull_signal).cumsum()).cumsum()
+    frame["Consecutive bear-signal sessions"] = bear_signal.astype(int).groupby((~bear_signal).cumsum()).cumsum()
+
+    previous_regime = frame["confirmed_regime"].shift(1)
+    current_regime = frame["confirmed_regime"]
+    activated = current_regime.eq("Bull") & ~previous_regime.eq("Bull")
+    deactivated = previous_regime.eq("Bull") & current_regime.notna() & current_regime.ne("Bull")
+    frame["Bull regime event"] = "Waiting for bull confirmation"
+    frame.loc[current_regime.eq("Bull"), "Bull regime event"] = "Bull remains active"
+    frame.loc[activated, "Bull regime event"] = "Bull activated"
+    frame.loc[deactivated, "Bull regime event"] = "Bull deactivated"
+
+    started = test_state.get("started_at") or test.get("frozen_at")
+    if started:
+        start_date = pd.Timestamp(str(started).split("T")[0]).normalize()
+        frame = frame.loc[frame["date"].dt.normalize() >= start_date].copy()
+
+    frame.insert(0, "Regime data date", frame.pop("date").dt.strftime("%Y-%m-%d"))
+    frame["Bull MACD threshold"] = REGIME_CONFIG["bull_macd_threshold"]
+    frame["Bull MACD criterion met"] = pd.to_numeric(
+        frame["smoothed_normalized_macd"], errors="coerce"
+    ).ge(REGIME_CONFIG["bull_macd_threshold"])
+    frame["Bull RSI threshold"] = REGIME_CONFIG["bull_rsi_threshold"]
+    frame["Bull RSI criterion met"] = pd.to_numeric(
+        frame["smoothed_rsi"], errors="coerce"
+    ).ge(REGIME_CONFIG["bull_rsi_threshold"])
+    frame["Bull confirmation sessions required"] = REGIME_CONFIG["bull_confirmation_days"]
+    frame["Bear MACD threshold"] = REGIME_CONFIG["bear_macd_threshold"]
+    frame["Bear MACD criterion met"] = pd.to_numeric(
+        frame["smoothed_normalized_macd"], errors="coerce"
+    ).le(REGIME_CONFIG["bear_macd_threshold"])
+    frame["Bear RSI threshold"] = REGIME_CONFIG["bear_rsi_threshold"]
+    frame["Bear RSI criterion met"] = pd.to_numeric(
+        frame["smoothed_rsi"], errors="coerce"
+    ).le(REGIME_CONFIG["bear_rsi_threshold"])
+    frame["Bear confirmation sessions required"] = REGIME_CONFIG["bear_confirmation_days"]
+    frame = frame.rename(columns={
+        "smoothed_normalized_macd": "Smoothed normalized MACD",
+        "smoothed_rsi": "Smoothed RSI",
+        "bull_criteria_met": "Bull criteria met",
+        "bear_criteria_met": "Bear criteria met",
+        "confirmed_regime": "Current benchmark regime",
+    })
+    return frame[[
+        "Regime data date",
+        "Smoothed normalized MACD",
+        "Bull MACD threshold",
+        "Bull MACD criterion met",
+        "Smoothed RSI",
+        "Bull RSI threshold",
+        "Bull RSI criterion met",
+        "Bull criteria met",
+        "Consecutive bull-signal sessions",
+        "Bull confirmation sessions required",
+        "Bear MACD threshold",
+        "Bear MACD criterion met",
+        "Bear RSI threshold",
+        "Bear RSI criterion met",
+        "Bear criteria met",
+        "Consecutive bear-signal sessions",
+        "Bear confirmation sessions required",
+        "Current benchmark regime",
+        "Bull regime event",
+    ]].reset_index(drop=True)
 
 
 st.set_page_config(page_title="Momentum strategy", page_icon="📈", layout="wide")
@@ -1162,6 +1255,18 @@ def render_forward_tab():
                         updated_at = regime_metrics.get("updated_at")
                         update_note = f" · calculated {updated_at}" if updated_at else ""
                         st.caption(f"Regime inputs through {regime_metrics['data_date']}{update_note}.")
+                    regime_criteria_csv = forward_regime_criteria_frame(
+                        regime_metrics, test, test_state
+                    )
+                    if not regime_criteria_csv.empty:
+                        st.download_button(
+                            "Download regime criteria CSV",
+                            csv_bytes(regime_criteria_csv),
+                            file_name=f"{test_id}_regime_criteria.csv",
+                            mime="text/csv",
+                            key=f"download_forward_regime_criteria_{test_id}",
+                            help="Daily benchmark indicator thresholds, consecutive confirmation counts, and bull activation/deactivation events for this test.",
+                        )
                     allowed_regimes = params.get("allowed_regimes", [])
                     current_regime = regime_metrics.get("current_regime")
                     if (allowed_regimes and test_state.get("selected_tickers")
