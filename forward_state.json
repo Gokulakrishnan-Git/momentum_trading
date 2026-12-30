@@ -2,33 +2,33 @@
   "schema_version": 2,
   "tests": {
     "11276352bde9": {
-      "cash": 21.749766501918202,
+      "cash": 392.0585485067568,
       "initial_capital": 1000000.0,
       "positions": {
         "ANET": {
-          "shares": 722,
-          "entry_price": 198.24000549316406,
+          "shares": 724,
+          "entry_price": 198.33724305379457,
           "buy_date": "2026-12-16"
         },
         "PANW": {
-          "shares": 344,
+          "shares": 335,
           "entry_price": 498.1600036621094,
           "buy_date": "2026-12-24"
         },
         "PLTR": {
-          "shares": 825,
-          "entry_price": 207.5800018310547,
+          "shares": 829,
+          "entry_price": 207.5928993179082,
           "buy_date": "2026-12-24"
         },
         "P": {
-          "shares": 1235,
-          "entry_price": 138.4199981689453,
+          "shares": 1258,
+          "entry_price": 138.35747038048288,
           "buy_date": "2026-12-24"
         },
-        "BIIB": {
-          "shares": 552,
-          "entry_price": 301.6300048828125,
-          "buy_date": "2026-12-24"
+        "FTNT": {
+          "shares": 794,
+          "entry_price": 212.0019989013672,
+          "buy_date": "2026-12-30"
         }
       },
       "trades": [
@@ -2393,6 +2393,144 @@
           "VAT_GST": 0.0,
           "OtherFees": 0.11205600000000002,
           "TotalFees": 2.044056,
+          "RealizedPnL": 0.0,
+          "ReturnPct": 0.0,
+          "Reason": "ENTRY",
+          "SimulatedLatencySeconds": 1.0,
+          "SimulatedSlippageBps": 5.0,
+          "Market": "US",
+          "Currency": "USD"
+        },
+        {
+          "Date": "2026-12-30 00:00:00",
+          "Action": "SELL",
+          "Ticker": "PANW",
+          "Shares": 9,
+          "Price": 516.8499755859375,
+          "TradeValue": 4651.6497802734375,
+          "Commission": 0.35,
+          "TransactionTaxes": 9.303299560546876,
+          "ExchangeFees": 0.0,
+          "RegulatoryFees": 0.09582398547363281,
+          "StampTaxes": 0.0,
+          "VAT_GST": 0.0,
+          "OtherFees": 0.003582,
+          "TotalFees": 9.752705546020508,
+          "RealizedPnL": 158.45704176843262,
+          "ReturnPct": 3.53427369617017,
+          "Reason": "REBALANCE",
+          "SimulatedLatencySeconds": 1.0,
+          "SimulatedSlippageBps": 5.0,
+          "Market": "US",
+          "Currency": "USD"
+        },
+        {
+          "Date": "2026-12-30 00:00:00",
+          "Action": "SELL",
+          "Ticker": "BIIB",
+          "Shares": 552,
+          "Price": 305.8299865722656,
+          "TradeValue": 168818.15258789062,
+          "Commission": 1.932,
+          "TransactionTaxes": 337.6363051757813,
+          "ExchangeFees": 0.0,
+          "RegulatoryFees": 3.4776539433105467,
+          "StampTaxes": 0.0,
+          "VAT_GST": 0.0,
+          "OtherFees": 0.219696,
+          "TotalFees": 343.26565511909183,
+          "RealizedPnL": 1975.124237459033,
+          "ReturnPct": 1.1862624940033257,
+          "Reason": "REBALANCE",
+          "SimulatedLatencySeconds": 1.0,
+          "SimulatedSlippageBps": 5.0,
+          "Market": "US",
+          "Currency": "USD"
+        },
+        {
+          "Date": "2026-12-30 00:00:00",
+          "Action": "BUY",
+          "Ticker": "PLTR",
+          "Shares": 4,
+          "Price": 210.2530059814453,
+          "TradeValue": 841.0120239257812,
+          "Commission": 0.35,
+          "TransactionTaxes": 0.0,
+          "ExchangeFees": 0.0,
+          "RegulatoryFees": 0.0,
+          "StampTaxes": 0.0,
+          "VAT_GST": 0.0,
+          "OtherFees": 0.000812,
+          "TotalFees": 0.35081199999999996,
+          "RealizedPnL": 0.0,
+          "ReturnPct": 0.0,
+          "Reason": "ENTRY",
+          "SimulatedLatencySeconds": 1.0,
+          "SimulatedSlippageBps": 5.0,
+          "Market": "US",
+          "Currency": "USD"
+        },
+        {
+          "Date": "2026-12-30 00:00:00",
+          "Action": "BUY",
+          "Ticker": "P",
+          "Shares": 23,
+          "Price": 135.0,
+          "TradeValue": 3105.0,
+          "Commission": 0.35,
+          "TransactionTaxes": 0.0,
+          "ExchangeFees": 0.0,
+          "RegulatoryFees": 0.0,
+          "StampTaxes": 0.0,
+          "VAT_GST": 0.0,
+          "OtherFees": 0.0046689999999999995,
+          "TotalFees": 0.35466899999999996,
+          "RealizedPnL": 0.0,
+          "ReturnPct": 0.0,
+          "Reason": "ENTRY",
+          "SimulatedLatencySeconds": 1.0,
+          "SimulatedSlippageBps": 5.0,
+          "Market": "US",
+          "Currency": "USD"
+        },
+        {
+          "Date": "2026-12-30 00:00:00",
+          "Action": "BUY",
+          "Ticker": "ANET",
+          "Shares": 2,
+          "Price": 233.44000244140625,
+          "TradeValue": 466.8800048828125,
+          "Commission": 0.35,
+          "TransactionTaxes": 0.0,
+          "ExchangeFees": 0.0,
+          "RegulatoryFees": 0.0,
+          "StampTaxes": 0.0,
+          "VAT_GST": 0.0,
+          "OtherFees": 0.000406,
+          "TotalFees": 0.350406,
+          "RealizedPnL": 0.0,
+          "ReturnPct": 0.0,
+          "Reason": "ENTRY",
+          "SimulatedLatencySeconds": 1.0,
+          "SimulatedSlippageBps": 5.0,
+          "Market": "US",
+          "Currency": "USD"
+        },
+        {
+          "Date": "2026-12-30 00:00:00",
+          "Action": "BUY",
+          "Ticker": "FTNT",
+          "Shares": 794,
+          "Price": 212.0019989013672,
+          "TradeValue": 168329.58712768555,
+          "Commission": 2.779,
+          "TransactionTaxes": 0.0,
+          "ExchangeFees": 0.0,
+          "RegulatoryFees": 0.0,
+          "StampTaxes": 0.0,
+          "VAT_GST": 0.0,
+          "OtherFees": 0.161182,
+          "TotalFees": 2.940182,
           "RealizedPnL": 0.0,
           "ReturnPct": 0.0,
           "Reason": "ENTRY",
@@ -6106,6 +6244,26 @@
           },
           "benchmark_ticker": "^GSPC",
           "benchmark_value": 7393.3798828125
+        },
+        {
+          "timestamp": "2026-12-30T12:15:24-05:00",
+          "portfolio_value": 876340.6583562461,
+          "pnl": -123659.34164375393,
+          "pnl_pct": -0.12365934164375392,
+          "cash": 392.0585485067568,
+          "unrealized_pnl": 50991.036209106445,
+          "realized_pnl": -174454.98249886042,
+          "holdings": 5,
+          "prices": {
+            "ANET": 235.35000610351562,
+            "PANW": 532.1199951171875,
+            "PLTR": 212.77000427246094,
+            "P": 141.18460083007812,
+            "BIIB": 304.7755126953125,
+            "FTNT": 218.25999450683594
+          },
+          "benchmark_ticker": "^GSPC",
+          "benchmark_value": 7350.1201171875
         }
       ],
       "last_prices": {
@@ -6137,23 +6295,24 @@
         "DLTR": 146.22999572753906,
         "CDW": 169.75999450683594,
         "GILD": 175.80499267578125,
-        "BIIB": 305.989990234375,
+        "BIIB": 304.7755126953125,
         "REGN": 1028.594970703125,
         "BDX": 208.27999877929688,
         "VLTO": 115.58999633789062,
         "DIS": 125.27010345458984,
         "CMG": 36.69499969482422,
         "CHTR": 171.27000427246094,
-        "ANET": 232.7899932861328,
+        "ANET": 235.35000610351562,
         "TKO": 225.13499450683594,
         "META": 739.2449951171875,
         "FFIV": 450.57000732421875,
         "NDSN": 325.7200012207031,
-        "PANW": 507.739990234375,
-        "PLTR": 208.50999450683594,
-        "P": 135.64999389648438
+        "PANW": 532.1199951171875,
+        "PLTR": 212.77000427246094,
+        "P": 141.18460083007812,
+        "FTNT": 218.25999450683594
       },
-      "last_processed_rebalance_date": "2026-12-24",
+      "last_processed_rebalance_date": "2026-12-30",
       "started_at": "2026-10-19T14:13:08+00:00",
       "monthly_volume": [
         {
@@ -6169,24 +6328,24 @@
         {
           "year": 2026,
           "month": 12,
-          "volume": 25706.0
+          "volume": 27090.0
         }
       ],
-      "next_rebalance_date": "2026-12-30",
+      "next_rebalance_date": "2027-01-05",
       "selected_tickers": [
-        "PANW",
         "PLTR",
+        "PANW",
         "P",
         "ANET",
-        "BIIB"
+        "FTNT"
       ],
-      "selected_at": "2026-12-24",
-      "realized_pnl_cumulative": -176588.56377808788,
-      "last_updated_at": "2026-12-30T04:32:35-05:00",
+      "selected_at": "2026-12-30",
+      "realized_pnl_cumulative": -174454.98249886042,
+      "last_updated_at": "2026-12-30T12:15:24-05:00",
       "regime_metrics": null
     },
     "14fc19b254e4": {
-      "cash": 0.00016737142630063317,
+      "cash": 0.0001878864926965207,
       "initial_capital": 500.0,
       "positions": {
         "CRL": {
@@ -6200,29 +6359,29 @@
           "buy_date": "2026-11-03"
         },
         "ANET": {
-          "shares": 0.341847,
+          "shares": 0.340355,
           "entry_price": 198.24000549316406,
           "buy_date": "2026-12-16"
         },
         "PANW": {
-          "shares": 0.163119,
+          "shares": 0.15777799999999997,
           "entry_price": 498.1600036621094,
           "buy_date": "2026-12-24"
         },
         "PLTR": {
-          "shares": 0.39085,
+          "shares": 0.389656,
           "entry_price": 207.5800018310547,
           "buy_date": "2026-12-24"
         },
         "P": {
-          "shares": 0.584959,
-          "entry_price": 138.4199981689453,
+          "shares": 0.591472,
+          "entry_price": 138.38233882399857,
           "buy_date": "2026-12-24"
         },
-        "BIIB": {
-          "shares": 0.25057,
-          "entry_price": 301.6300048828125,
-          "buy_date": "2026-12-24"
+        "FTNT": {
+          "shares": 0.368903,
+          "entry_price": 212.0019989013672,
+          "buy_date": "2026-12-30"
         }
       },
       "trades": [
@@ -8380,6 +8539,144 @@
           "VAT_GST": 0.0,
           "OtherFees": 5.086571000000001e-05,
           "TotalFees": 0.35005086571,
+          "RealizedPnL": 0.0,
+          "ReturnPct": 0.0,
+          "Reason": "ENTRY",
+          "SimulatedLatencySeconds": 1.0,
+          "SimulatedSlippageBps": 5.0,
+          "Market": "US",
+          "Currency": "USD"
+        },
+        {
+          "Date": "2026-12-30 00:00:00",
+          "Action": "SELL",
+          "Ticker": "PLTR",
+          "Shares": 0.001194,
+          "Price": 210.2530059814453,
+          "TradeValue": 0.25104208914184567,
+          "Commission": 0.0025104208914184566,
+          "TransactionTaxes": 0.0005020841782836914,
+          "ExchangeFees": 0.0,
+          "RegulatoryFees": 5.1714670363220206e-06,
+          "StampTaxes": 0.0,
+          "VAT_GST": 0.0,
+          "OtherFees": 4.7521200000000003e-07,
+          "TotalFees": 0.00301815174873847,
+          "RealizedPnL": 0.0001734152068279364,
+          "ReturnPct": 0.06996765844923301,
+          "Reason": "REBALANCE",
+          "SimulatedLatencySeconds": 1.0,
+          "SimulatedSlippageBps": 5.0,
+          "Market": "US",
+          "Currency": "USD"
+        },
+        {
+          "Date": "2026-12-30 00:00:00",
+          "Action": "SELL",
+          "Ticker": "PANW",
+          "Shares": 0.005341,
+          "Price": 516.8499755859375,
+          "TradeValue": 2.760495719604492,
+          "Commission": 0.027604957196044923,
+          "TransactionTaxes": 0.0055209914392089846,
+          "ExchangeFees": 0.0,
+          "RegulatoryFees": 5.686621182385253e-05,
+          "StampTaxes": 0.0,
+          "VAT_GST": 0.0,
+          "OtherFees": 2.125718e-06,
+          "TotalFees": 0.03318494056507776,
+          "RealizedPnL": 0.06663819948008826,
+          "ReturnPct": 2.5045621919824947,
+          "Reason": "REBALANCE",
+          "SimulatedLatencySeconds": 1.0,
+          "SimulatedSlippageBps": 5.0,
+          "Market": "US",
+          "Currency": "USD"
+        },
+        {
+          "Date": "2026-12-30 00:00:00",
+          "Action": "SELL",
+          "Ticker": "BIIB",
+          "Shares": 0.25057,
+          "Price": 305.8299865722656,
+          "TradeValue": 76.6318197354126,
+          "Commission": 0.35,
+          "TransactionTaxes": 0.15326363947082522,
+          "ExchangeFees": 0.0,
+          "RegulatoryFees": 0.0015786154865494997,
+          "StampTaxes": 0.0,
+          "VAT_GST": 0.0,
+          "OtherFees": 9.972686000000002e-05,
+          "TotalFees": 0.5049419818173747,
+          "RealizedPnL": 0.5474474301088949,
+          "ReturnPct": 0.7243338931846585,
+          "Reason": "REBALANCE",
+          "SimulatedLatencySeconds": 1.0,
+          "SimulatedSlippageBps": 5.0,
+          "Market": "US",
+          "Currency": "USD"
+        },
+        {
+          "Date": "2026-12-30 00:00:00",
+          "Action": "SELL",
+          "Ticker": "ANET",
+          "Shares": 0.001492,
+          "Price": 233.44000244140625,
+          "TradeValue": 0.34829248364257814,
+          "Commission": 0.0034829248364257816,
+          "TransactionTaxes": 0.0006965849672851563,
+          "ExchangeFees": 0.0,
+          "RegulatoryFees": 7.17482516303711e-06,
+          "StampTaxes": 0.0,
+          "VAT_GST": 0.0,
+          "OtherFees": 5.93816e-07,
+          "TotalFees": 0.004187278444873975,
+          "RealizedPnL": 0.04833111700190337,
+          "ReturnPct": 16.340551431235735,
+          "Reason": "REBALANCE",
+          "SimulatedLatencySeconds": 1.0,
+          "SimulatedSlippageBps": 5.0,
+          "Market": "US",
+          "Currency": "USD"
+        },
+        {
+          "Date": "2026-12-30 00:00:00",
+          "Action": "BUY",
+          "Ticker": "P",
+          "Shares": 0.006513,
+          "Price": 135.0,
+          "TradeValue": 0.879255,
+          "Commission": 0.00879255,
+          "TransactionTaxes": 0.0,
+          "ExchangeFees": 0.0,
+          "RegulatoryFees": 0.0,
+          "StampTaxes": 0.0,
+          "VAT_GST": 0.0,
+          "OtherFees": 1.322139e-06,
+          "TotalFees": 0.008793872139,
+          "RealizedPnL": 0.0,
+          "ReturnPct": 0.0,
+          "Reason": "ENTRY",
+          "SimulatedLatencySeconds": 1.0,
+          "SimulatedSlippageBps": 5.0,
+          "Market": "US",
+          "Currency": "USD"
+        },
+        {
+          "Date": "2026-12-30 00:00:00",
+          "Action": "BUY",
+          "Ticker": "FTNT",
+          "Shares": 0.368903,
+          "Price": 212.0019989013672,
+          "TradeValue": 78.20817340071106,
+          "Commission": 0.35,
+          "TransactionTaxes": 0.0,
+          "ExchangeFees": 0.0,
+          "RegulatoryFees": 0.0,
+          "StampTaxes": 0.0,
+          "VAT_GST": 0.0,
+          "OtherFees": 7.4887309e-05,
+          "TotalFees": 0.350074887309,
           "RealizedPnL": 0.0,
           "ReturnPct": 0.0,
           "Reason": "ENTRY",
@@ -11881,6 +12178,28 @@
           },
           "benchmark_ticker": "^GSPC",
           "benchmark_value": 7393.3798828125
+        },
+        {
+          "timestamp": "2026-12-30T12:15:24-05:00",
+          "portfolio_value": 411.04750577604955,
+          "pnl": -88.95249422395045,
+          "pnl_pct": -0.17790498844790092,
+          "cash": 0.0001878864926965207,
+          "unrealized_pnl": 24.03440645903015,
+          "realized_pnl": -97.20120684288123,
+          "holdings": 7,
+          "prices": {
+            "CRL": 362.9200134277344,
+            "SWK": 99.95999908447266,
+            "ANET": 235.35000610351562,
+            "PANW": 532.4000244140625,
+            "PLTR": 212.8699951171875,
+            "P": 141.18460083007812,
+            "BIIB": 304.7755126953125,
+            "FTNT": 218.19000244140625
+          },
+          "benchmark_ticker": "^GSPC",
+          "benchmark_value": 7351.10009765625
         }
       ],
       "last_prices": {
@@ -11889,7 +12208,7 @@
         "ABBV": 286.92999267578125,
         "IT": 220.5749969482422,
         "CNC": 67.78500366210938,
-        "CRL": 361.5400085449219,
+        "CRL": 362.9200134277344,
         "ADP": 287.6000061035156,
         "PTC": 195.8699951171875,
         "RVTY": 161.05999755859375,
@@ -11897,7 +12216,7 @@
         "WST": 412.5199890136719,
         "ALLE": 185.0800018310547,
         "LLY": 1420.4949951171875,
-        "SWK": 101.58000183105469,
+        "SWK": 99.95999908447266,
         "MTD": 1697.5999755859375,
         "BBY": 99.88999938964844,
         "CAH": 267.5299987792969,
@@ -11908,23 +12227,24 @@
         "DLTR": 146.24000549316406,
         "CDW": 169.75999450683594,
         "GILD": 175.80499267578125,
-        "BIIB": 305.989990234375,
+        "BIIB": 304.7755126953125,
         "REGN": 1029.6199951171875,
         "BDX": 208.17999267578125,
         "VLTO": 115.4749984741211,
         "DIS": 125.26000213623047,
         "CMG": 36.689998626708984,
         "CHTR": 171.27000427246094,
-        "ANET": 232.7899932861328,
+        "ANET": 235.35000610351562,
         "TKO": 225.13499450683594,
         "META": 739.25,
         "FFIV": 450.57000732421875,
         "NDSN": 325.6199951171875,
-        "PANW": 507.739990234375,
-        "PLTR": 208.50999450683594,
-        "P": 135.64999389648438
+        "PANW": 532.4000244140625,
+        "PLTR": 212.8699951171875,
+        "P": 141.18460083007812,
+        "FTNT": 218.19000244140625
       },
-      "last_processed_rebalance_date": "2026-12-24",
+      "last_processed_rebalance_date": "2026-12-30",
       "started_at": "2026-10-21T16:03:49+00:00",
       "monthly_volume": [
         {
@@ -11940,20 +12260,20 @@
         {
           "year": 2026,
           "month": 12,
-          "volume": 12.257410999999998
+          "volume": 12.891423999999997
         }
       ],
-      "next_rebalance_date": "2026-12-30",
+      "next_rebalance_date": "2027-01-05",
       "selected_tickers": [
-        "PANW",
         "PLTR",
+        "PANW",
         "P",
         "ANET",
-        "BIIB"
+        "FTNT"
       ],
-      "selected_at": "2026-12-24",
-      "realized_pnl_cumulative": -97.86379700467894,
-      "last_updated_at": "2026-12-30T04:32:35-05:00",
+      "selected_at": "2026-12-30",
+      "realized_pnl_cumulative": -97.20120684288123,
+      "last_updated_at": "2026-12-30T12:15:24-05:00",
       "regime_metrics": null
     },
     "142cf22662ca": {
@@ -14957,19 +15277,38 @@
           },
           "benchmark_ticker": "^CRSLDX",
           "benchmark_value": 23400.44921875
+        },
+        {
+          "timestamp": "2026-12-30T22:45:24+05:30",
+          "portfolio_value": 97852.88474497013,
+          "pnl": -2147.115255029872,
+          "pnl_pct": -0.021471152550298744,
+          "cash": 9305.285868017,
+          "unrealized_pnl": -511.1015625,
+          "realized_pnl": -1042.1991723023164,
+          "holdings": 5,
+          "prices": {
+            "DIVISLAB.NS": 13287.0,
+            "LAURUSLABS.NS": 2697.39990234375,
+            "ATHERENERG.NS": 2123.0,
+            "CYIENT.NS": 1411.0,
+            "PPLPHARMA.NS": 262.8999938964844
+          },
+          "benchmark_ticker": "^CRSLDX",
+          "benchmark_value": 23498.0
         }
       ],
       "last_prices": {
         "PVRINOX.NS": 1656.699951171875,
-        "CYIENT.NS": 1428.0999755859375,
+        "CYIENT.NS": 1411.0,
         "HEXT.NS": 578.4500122070312,
         "CHENNPETRO.NS": 1504.5,
         "FSL.NS": 292.54998779296875,
-        "LAURUSLABS.NS": 2663.800048828125,
-        "ATHERENERG.NS": 2125.0,
+        "LAURUSLABS.NS": 2697.39990234375,
+        "ATHERENERG.NS": 2123.0,
         "ACUTAAS.NS": 3977.300048828125,
         "COFORGE.NS": 2106.5,
-        "DIVISLAB.NS": 13182.0,
+        "DIVISLAB.NS": 13287.0,
         "SHYAMMETL.NS": 1312.300048828125,
         "WELSPUNLIV.NS": 288.1499938964844,
         "KALYANKJIL.NS": 711.7000122070312,
@@ -14980,7 +15319,7 @@
         "ABDL.NS": 869.4500122070312,
         "NAVINFLUOR.NS": 11831.0,
         "SANSERA.NS": 5344.7998046875,
-        "PPLPHARMA.NS": 261.3900146484375
+        "PPLPHARMA.NS": 262.8999938964844
       },
       "last_processed_rebalance_date": "2026-12-23",
       "started_at": "2026-10-26T04:06:59+00:00",
@@ -15006,7 +15345,7 @@
       ],
       "selected_at": "2026-12-23",
       "realized_pnl_cumulative": -1042.1991723023164,
-      "last_updated_at": "2026-12-30T15:02:35+05:30",
+      "last_updated_at": "2026-12-30T22:45:24+05:30",
       "regime_metrics": {
         "enabled": true,
         "current_regime": "Bull",
@@ -18354,6 +18693,25 @@
           },
           "benchmark_ticker": "^CRSLDX",
           "benchmark_value": 23400.44921875
+        },
+        {
+          "timestamp": "2026-12-30T22:45:24+05:30",
+          "portfolio_value": 100790.43810876933,
+          "pnl": 790.4381087693328,
+          "pnl_pct": 0.007904381087693313,
+          "cash": 17516.63879236309,
+          "unrealized_pnl": 1132.1990966796875,
+          "realized_pnl": 414.2102024051063,
+          "holdings": 5,
+          "prices": {
+            "SAILIFE.NS": 2230.0,
+            "AETHER.NS": 2150.0,
+            "LAURUSLABS.NS": 2697.39990234375,
+            "NAVINFLUOR.NS": 11685.0,
+            "DIVISLAB.NS": 13287.0
+          },
+          "benchmark_ticker": "^CRSLDX",
+          "benchmark_value": 23498.0
         }
       ],
       "last_prices": {
@@ -18362,24 +18720,24 @@
         "HEXT.NS": 578.4500122070312,
         "CHENNPETRO.NS": 1504.699951171875,
         "FSL.NS": 292.54998779296875,
-        "LAURUSLABS.NS": 2663.800048828125,
+        "LAURUSLABS.NS": 2697.39990234375,
         "ATHERENERG.NS": 2134.60009765625,
         "COFORGE.NS": 2058.800048828125,
         "ACUTAAS.NS": 3976.0,
         "CUPID.NS": 435.3999938964844,
         "WELSPUNLIV.NS": 288.29998779296875,
         "SONACOMS.NS": 890.8499755859375,
-        "SAILIFE.NS": 2259.199951171875,
-        "DIVISLAB.NS": 13182.0,
+        "SAILIFE.NS": 2230.0,
+        "DIVISLAB.NS": 13287.0,
         "KALYANKJIL.NS": 618.2999877929688,
         "PNB.NS": 151.19000244140625,
         "GLAND.NS": 3328.0,
         "ASAHIINDIA.NS": 1189.5999755859375,
         "ABDL.NS": 869.9000244140625,
-        "NAVINFLUOR.NS": 11662.0,
+        "NAVINFLUOR.NS": 11685.0,
         "RUBICON.NS": 2096.89990234375,
         "RKFORGE.NS": 881.4000244140625,
-        "AETHER.NS": 2169.699951171875,
+        "AETHER.NS": 2150.0,
         "INOXINDIA.NS": 2643.199951171875,
         "GLENMARK.NS": 3271.10009765625
       },
@@ -18407,7 +18765,7 @@
       ],
       "selected_at": "2026-12-28",
       "realized_pnl_cumulative": 414.2102024051063,
-      "last_updated_at": "2026-12-30T15:02:35+05:30",
+      "last_updated_at": "2026-12-30T22:45:24+05:30",
       "regime_metrics": {
         "enabled": true,
         "current_regime": "Bull",
@@ -18438,5 +18796,5 @@
       }
     }
   },
-  "last_updated_at": "2026-12-30T09:32:35+00:00"
+  "last_updated_at": "2026-12-30T17:15:24+00:00"
 }
